@@ -72,7 +72,7 @@ Understanding shell expansion is crucial for writing efficient and dynamic scrip
 ---
 ---
 
-is this an example of expansion? tr ' ' '\n'
+### ** is this an example of expansion? tr ' ' '\n' **
 
 
 No, the command `tr ' ' '\n'` is not an example of shell expansion; instead, it is an example of **stream processing** using the `tr` (translate) command.
