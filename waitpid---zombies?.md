@@ -1,3 +1,39 @@
+You can use `waitpid(child_id)` to wait for specific child processes, and it won't leave zombies if used correctly. Here's how it works:
+
+### How `waitpid(child_id, &status, options)` Works
+- The `child_id` parameter specifies the child process to wait for. If you provide the specific process ID of a child, `waitpid` will wait for that child to change state (e.g., terminate).
+- After the child process terminates, `waitpid` retrieves its exit status, removing the zombie process entry from the process table.
+- If `child_id` is `-1`, `waitpid` waits for any child process.
+
+---
+
+### Handling Multiple Child Processes
+If you have two child processes and use `waitpid` for each:
+
+1. **Call `waitpid` for each child ID separately**:
+   ```c
+   waitpid(child1_pid, &status, 0);
+   waitpid(child2_pid, &status, 0);
+   ```
+   This ensures that each child is properly reaped and does not remain a zombie.
+
+2. **Using a Loop for Multiple Children**:
+   If you don't know which child will terminate first, you can use:
+   ```c
+   while ((pid = waitpid(-1, &status, 0)) > 0) {
+       printf("Child with PID %d terminated\n", pid);
+   }
+   ```
+   This waits for any child process to terminate, one at a time, and reaps it.
+
+---
+
+### Common Mistakes Leading to Zombies
+- **Not calling `waitpid`**: If you don’t explicitly or implicitly (e.g., in a loop) call `waitpid` for a terminated child, it will remain a zombie.
+- **Calling `waitpid` incorrectly**: If you mistakenly wait for only one child and ignore others, the ignored ones can become zombies.
+
+As long as you use `waitpid` correctly for each child process, no zombies will be left behind.
+
 If the `waitpid` calls are written as:
 
 ```c
