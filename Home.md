@@ -10,7 +10,7 @@ https://en.wikipedia.org/wiki/Process_group
 ### ** Standard Exit Code Conventions **
 Here’s how exit statuses are typically interpreted:
 
-0: Success.
+- `0`: Success.
 - `1`: General error or failure (e.g., invalid usage).
 - `126`: Command found but not executable (e.g., permissions issue).
 - `127`: Command not found.
